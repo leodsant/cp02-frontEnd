@@ -1,5 +1,5 @@
 :root {
-    --cor-primaria:rgb(212, 113, 0);
+    --cor-primaria: rgb(212, 113, 0);
     --cor-escura: rgb(146, 78, 0);
     --cor-fundo: #222020;
     --transicao: 0.3s ease;
@@ -10,33 +10,140 @@
     margin: 0px;
     box-sizing: border-box;
     font-family: "M PLUS U", sans-serif;
-    font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
+}
+
+#dark-toggle {
+    display: none;
 }
 
 body {
     background-color: var(--cor-fundo);
     color: white;
 }
+
+body:has(#dark-toggle:checked) {
+    background-color: #0e0e0e;
+    color: #cccccc;
+}
+
+body:has(#dark-toggle:checked) header {
+    background-color: #0a0a0a;
+    border-bottom: 1px solid #333;
+}
+
+body:has(#dark-toggle:checked) .card {
+    background-color: #1a1a1a;
+    border-color: #444;
+}
+
+body:has(#dark-toggle:checked) input,
+body:has(#dark-toggle:checked) textarea {
+    background-color: #1a1a1a;
+    color: #cccccc;
+    border-color: #444;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--cor-fundo);
+    z-index: 100;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 64px;
+    gap: 32px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--cor-primaria);
+}
+
+nav ul {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+}
+
+nav ul a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: var(--transicao);
+}
+
+nav ul a:hover {
+    color: white;
+    background-color: #333;
+}
+
+.toggle-label {
+    cursor: pointer;
+    font-size: 13px;
+    color: #aaa;
+    background-color: #333;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: var(--transicao);
+}
+
+.toggle-label:hover {
+    color: white;
+    background-color: #444;
+}
+
+h2 {
+    color: var(--cor-primaria);
+    font-weight: 600;
+    font-size: 32px;
+}
+
 main {
     height: 100vh;
     width: 100%;
-    background: linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.8)),
-    url(../assets/imgs/bg-img.jpg) no-repeat center center/cover;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+        url(../assets/imgs/bg-img.jpg) no-repeat center center / cover;
     display: flex;
     flex-direction: column;
     gap: 40px;
     align-items: center;
     justify-content: center;
     color: white;
+    text-align: center;
+    padding-inline: 32px;
 }
 
-#h1-home {
+main h1 {
     width: 700px;
-    text-align: center;
     font-weight: 600;
     font-size: 35px;
+    line-height: 1.3;
+}
+
+main p {
+    max-width: 500px;
+    color: #cccccc;
+    font-size: 16px;
+    line-height: 28px;
 }
 
 .btn-home {
@@ -51,21 +158,23 @@ main {
     text-align: center;
     text-decoration: none;
     color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
 }
 
 .btn-home:hover {
-   background-color: var(--cor-escura); 
-   scale: 1.1;
+    background-color: var(--cor-escura);
+    scale: 1.1;
 }
 
 .line {
-    border: solid 1px #8d8d8d;
-    margin-inline: 256px;
-    border-radius: 50%;
+    border: solid 1px #3a3a3a;
+    margin-inline: 64px;
 }
 
 .sobre {
-    padding: 64px;
+    padding: 80px 64px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -79,26 +188,342 @@ main {
     gap: 64px;
 }
 
-.exemplos {
-    padding: 64px;
-    display: flex;
-    flex-direction: column;
-    gap: 64;
+.sobre-container p {
+    font-size: 16px;
+    line-height: 30px;
+    color: #cccccc;
 }
 
-.cards {
+.sobre-container figure {
+    width: 100%;
+}
+
+.sobre-container img {
+    width: 100%;
+    border-radius: 20px;
+    display: block;
+}
+
+.sobre-container figcaption {
+    font-size: 13px;
+    color: #888;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.exemplos {
+    padding: 80px 64px;
     display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.fig-card {
+    border: solid 1px #3a3a3a;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transicao);
+}
+
+.fig-card:hover {
+    border-color: var(--cor-primaria);
+    transform: translateY(-4px);
+}
+
+.fig-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+.fig-card figcaption {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fig-card figcaption strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+}
+
+.fig-card figcaption p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.5;
+}
+
+.tabela {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
     gap: 32px;
 }
 
-.card {
-    width: 33%;
-    text-align: center;
-    border: solid 1px #8d8d8d;
-    border-radius: 30px;
-    gap: 16px;
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: var(--cor-primaria);
+    color: white;
+    text-align: left;
+}
+
+th {
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+td {
+    padding: 12px 18px;
+    border-bottom: 1px solid #3a3a3a;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+td.area {
+    font-weight: 600;
+    color: var(--cor-primaria);
+    white-space: nowrap;
+}
+
+td.pos {
+    background-color: rgba(0, 200, 80, 0.12);
+}
+
+td.neg {
+    background-color: rgba(220, 50, 50, 0.12);
+}
+
+.riscos {
+    padding: 80px 64px;
     display: flex;
     flex-direction: column;
-    padding: 16px;
-    box-shadow: 5px 10px 5px rgba(0, 0, 0, 0.178);
+    gap: 48px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    border: solid 1px #3a3a3a;
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: var(--transicao);
+}
+
+.card:hover {
+    border-color: var(--cor-primaria);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(212, 113, 0, 0.15);
+}
+
+.card-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    opacity: 0.4;
+    line-height: 1;
+}
+
+.card h3 {
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+}
+
+.card p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.6;
+}
+
+.como-usar {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.subtitulo {
+    color: #999;
+    font-size: 15px;
+    max-width: 600px;
+    line-height: 26px;
+}
+
+ol.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+ol.steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    border: solid 1px #3a3a3a;
+    border-radius: 14px;
+    padding: 20px 24px;
+    transition: var(--transicao);
+}
+
+ol.steps li:hover {
+    border-color: var(--cor-primaria);
+}
+
+ol.steps li::before {
+    content: counter(step, decimal-leading-zero);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    min-width: 36px;
+    line-height: 1.4;
+}
+
+ol.steps li strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 4px;
+}
+
+ol.steps li p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.6;
+}
+
+.contato {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 600px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #aaa;
+    letter-spacing: 0.03em;
+}
+
+input, textarea {
+    font-family: "M PLUS U", sans-serif;
+    font-size: 14px;
+    color: white;
+    background-color: #2e2b2b;
+    border: 1px solid #3a3a3a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    outline: none;
+    transition: var(--transicao);
+}
+
+input:focus, textarea:focus {
+    border-color: var(--cor-primaria);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+footer {
+    background-color: #111;
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid #3a3a3a;
+}
+
+footer p {
+    font-size: 13px;
+    color: #555;
+}
+
+@media (max-width: 1024px) {
+    .figure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        padding: 14px 24px;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    .sobre,
+    .exemplos,
+    .tabela,
+    .riscos,
+    .como-usar,
+    .contato {
+        padding: 48px 24px;
+    }
+
+    .line {
+        margin-inline: 24px;
+    }
+
+    .sobre-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    main h1 {
+        width: 100%;
+        font-size: 26px;
+    }
+
+    .figure-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 13px;
+    }
 }

@@ -10,42 +10,220 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+U:wght@100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header>
 
+    <input type="checkbox" id="dark-toggle">
+
+    <header>
+        <nav>
+            <a class="logo" href="#">IA <span>Responsável</span></a>
+            <ul>
+                <li><a href="#sobre">O que é IA?</a></li>
+                <li><a href="#exemplos">Exemplos</a></li>
+                <li><a href="#riscos">Riscos</a></li>
+                <li><a href="#como-usar">Como usar</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <label for="dark-toggle" class="toggle-label">Modo escuro</label>
+        </nav>
     </header>
-    <main>
-        <h1 id="h1-home">Inteligência Artificial Responsável: O Futuro da Tecnologia Ética</h1>
+
+    <main id="inicio">
+        <h1>Inteligência Artificial Responsável:<br>o futuro da tecnologia ética</h1>
         <p>Navegando entre a inovação tecnológica, os impactos sociais e as diretrizes para um desenvolvimento seguro.</p>
         <a class="btn-home" href="#sobre">Saiba Mais!</a>
     </main>
 
     <section class="sobre" id="sobre">
-        <h2 style="font-weight: 600;">O que é Inteligência Artificial?</h2>
+        <h2>O que é Inteligência Artificial?</h2>
         <div class="sobre-container">
             <p>De forma simples, Inteligência Artificial é um campo da ciência da computação dedicado a criar sistemas capazes de realizar tarefas que, normalmente, exigiriam inteligência humana. Isso inclui desde o reconhecimento de fala e tomada de decisões até a tradução de idiomas e a identificação de padrões em grandes volumes de dados.
+            <br><br>
             A IA moderna baseia-se fortemente em Machine Learning (Aprendizado de Máquina) e redes neurais artificiais. Em vez de serem programados com regras rígidas, esses sistemas analisam dados históricos, aprendem com os exemplos e evoluem suas respostas ao longo do tempo.</p>
-        <img style="width: 600px; border-radius: 20px;" src="./src/assets/imgs/robo-img.jpg" alt="">
+            <figure>
+                <img src="./src/assets/imgs/robo-img.jpg" alt="Ilustração de robô representando inteligência artificial">
+                <figcaption>Robôs e sistemas autônomos são uma das faces mais visíveis da IA moderna.</figcaption>
+            </figure>
         </div>
     </section>
 
     <div class="line"></div>
 
-    <section class="exemplos">
-        <h2 style="font-weight: 600;">A IA no Nosso Cotidiano</h2>
+    <section class="exemplos" id="exemplos">
+        <h2>A IA no nosso cotidiano</h2>
+        <div class="figure-grid">
+            <figure class="fig-card">
+                <img src="./src/assets/imgs/chatbot.jpg" alt="Pessoa conversando com chatbot no celular">
+                <figcaption>
+                    <strong>Chatbots e Assistentes Virtuais</strong>
+                    <p>Ferramentas de linguagem natural que transformaram o atendimento ao cliente, oferecendo suporte 24 horas por dia.</p>
+                </figcaption>
+            </figure>
+            <figure class="fig-card">
+                <img src="./src/assets/imgs/medico.jpg" alt="Médico analisando exame com auxílio de IA">
+                <figcaption>
+                    <strong>Diagnósticos Médicos</strong>
+                    <p>Algoritmos analisam exames de imagem e detectam tumores e doenças com precisão comparável a especialistas.</p>
+                </figcaption>
+            </figure>
+            <figure class="fig-card">
+                <img src="./src/assets/imgs/facial.jpg" alt="Sistema de reconhecimento facial em câmera de segurança">
+                <figcaption>
+                    <strong>Reconhecimento Facial</strong>
+                    <p>Usado em desbloqueio de celulares, controle de acesso e sistemas de segurança pública.</p>
+                </figcaption>
+            </figure>
+            <figure class="fig-card">
+                <img src="./src/assets/imgs/carro.jpg" alt="Carro autônomo em estrada">
+                <figcaption>
+                    <strong>Veículos Autônomos</strong>
+                    <p>Carros que interpretam o ambiente ao redor por meio de sensores e câmeras para navegar sem intervenção humana.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <div class="line"></div>
+
+    <section class="tabela" id="tabela">
+        <h2>Usos positivos vs. riscos potenciais</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Área</th>
+                    <th>Uso Positivo</th>
+                    <th>Risco Potencial</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="area">Saúde</td>
+                    <td class="pos">Detecção precoce de doenças, personalização de tratamentos e aceleração de pesquisas farmacêuticas.</td>
+                    <td class="neg">Diagnósticos incorretos por dados enviesados e exclusão de pacientes sem acesso à tecnologia.</td>
+                </tr>
+                <tr>
+                    <td class="area">Educação</td>
+                    <td class="pos">Tutoria personalizada, feedback imediato e acessibilidade para estudantes com deficiências.</td>
+                    <td class="neg">Dependência excessiva, plágio facilitado e aprofundamento de desigualdades digitais.</td>
+                </tr>
+                <tr>
+                    <td class="area">Segurança</td>
+                    <td class="pos">Previsão de crimes, identificação de suspeitos e otimização de recursos policiais.</td>
+                    <td class="neg">Vigilância em massa, discriminação racial em algoritmos e violação de privacidade.</td>
+                </tr>
+                <tr>
+                    <td class="area">Finanças</td>
+                    <td class="pos">Detecção de fraudes em tempo real, análise de crédito mais justa e atendimento 24/7.</td>
+                    <td class="neg">Exclusão financeira de grupos minoritários por vieses nos modelos de crédito.</td>
+                </tr>
+                <tr>
+                    <td class="area">Informação</td>
+                    <td class="pos">Curadoria de conteúdo relevante, tradução automática e acessibilidade a diferentes idiomas.</td>
+                    <td class="neg">Criação de deepfakes, desinformação em escala e bolhas de filtro que polarizam opiniões.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="line"></div>
+
+    <section class="riscos" id="riscos">
+        <h2>Riscos éticos que precisamos enfrentar</h2>
         <div class="cards">
             <div class="card">
-                <h3 style="font-weight: 600;">Chatbots e Assistentes Virtuais</h3>
-                <p>Ferramentas de processamento de linguagem natural que transformaram o atendimento ao cliente, oferecendo suporte 24 horas por dia e otimizando a comunicação empresarial.</p>
+                <span class="card-num">01</span>
+                <h3>Viés Algorítmico</h3>
+                <p>Modelos treinados com dados históricos podem perpetuar discriminações raciais, de gênero e socioeconômicas.</p>
             </div>
             <div class="card">
-                <h3 style="font-weight: 600;">Chatbots e Assistentes Virtuais</h3>
-                <p>Ferramentas de processamento de linguagem natural que transformaram o atendimento ao cliente, oferecendo suporte 24 horas por dia e otimizando a comunicação empresarial.</p>
+                <span class="card-num">02</span>
+                <h3>Privacidade e Vigilância</h3>
+                <p>Coleta massiva de dados pessoais sem consentimento e rastreamento de comportamentos em tempo real.</p>
             </div>
             <div class="card">
-                <h3 style="font-weight: 600;">Chatbots e Assistentes Virtuais</h3>
-                <p>Ferramentas de processamento de linguagem natural que transformaram o atendimento ao cliente, oferecendo suporte 24 horas por dia e otimizando a comunicação empresarial.</p>
+                <span class="card-num">03</span>
+                <h3>Desinformação</h3>
+                <p>Deepfakes e conteúdos falsos gerados por IA podem manipular eleições e difamar pessoas.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">04</span>
+                <h3>Concentração de Poder</h3>
+                <p>Poucas corporações controlam as IAs mais poderosas, gerando dependência tecnológica global.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">05</span>
+                <h3>Impacto no Emprego</h3>
+                <p>Automação sem políticas de requalificação pode aumentar o desemprego estrutural.</p>
+            </div>
+            <div class="card">
+                <span class="card-num">06</span>
+                <h3>Falta de Transparência</h3>
+                <p>Sistemas "caixa-preta" tomam decisões que afetam vidas sem explicar como chegaram a elas.</p>
             </div>
         </div>
     </section>
+
+    <div class="line"></div>
+
+    <section class="como-usar" id="como-usar">
+        <h2>Como usar IA de forma responsável</h2>
+        <p class="subtitulo">Adotar a IA de forma ética não é só responsabilidade de empresas — cada usuário tem um papel.</p>
+        <ol class="steps">
+            <li>
+                <strong>Questione antes de confiar</strong>
+                <p>Sempre verifique informações geradas por IA em fontes primárias antes de compartilhá-las.</p>
+            </li>
+            <li>
+                <strong>Proteja seus dados pessoais</strong>
+                <p>Leia os termos de uso, limite permissões e evite inserir dados sensíveis sem política clara de privacidade.</p>
+            </li>
+            <li>
+                <strong>Exija transparência</strong>
+                <p>Você tem o direito de saber quando uma IA toma decisões que te afetam. Questione e peça explicações.</p>
+            </li>
+            <li>
+                <strong>Reconheça e combata vieses</strong>
+                <p>Questione resultados que pareçam injustos. Reporte problemas às plataformas e busque alternativas.</p>
+            </li>
+            <li>
+                <strong>Use com intencionalidade</strong>
+                <p>Defina para que você está usando a IA. Não substitua completamente o seu pensamento crítico.</p>
+            </li>
+            <li>
+                <strong>Eduque-se e eduque outros</strong>
+                <p>Compartilhe conhecimento sobre IA ética com sua família, escola e comunidade.</p>
+            </li>
+            <li>
+                <strong>Participe do debate público</strong>
+                <p>Acompanhe e apoie leis sobre IA. Sua voz como cidadão influencia políticas que moldam o futuro.</p>
+            </li>
+        </ol>
+    </section>
+
+    <div class="line"></div>
+
+    <section class="contato" id="contato">
+        <h2>Envie sua opinião</h2>
+        <p class="subtitulo">Sua perspectiva importa. Compartilhe ideias ou sugestões sobre IA responsável.</p>
+        <form action="#">
+            <div class="form-group">
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="form-group">
+                <label for="opiniao">Sugestão ou Opinião</label>
+                <textarea id="opiniao" name="opiniao" placeholder="Compartilhe seus pensamentos..." required></textarea>
+            </div>
+            <button type="submit" class="btn-home">Enviar</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>IA Responsável · Site educativo sobre uso ético da Inteligência Artificial · 2026</p>
+    </footer>
+
 </body>
 </html>
